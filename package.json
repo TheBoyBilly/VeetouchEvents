@@ -1,0 +1,30 @@
+{
+  "name": "veetouchevents",
+  "version": "1.0.0",
+  "description": "Premium event planning website for VeetouchEvents - Seamless, culturally-savvy experiences",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build:tailwind": "npx tailwindcss -i ./css/tailwind.css -o ./css/compiled.css",
+    "watch:tailwind": "npx tailwindcss -i ./css/tailwind.css -o ./css/compiled.css --watch",
+    "start": "open http://localhost:8000 && python -m http.server 8000"
+  },
+  "keywords": [
+    "event planning",
+    "weddings",
+    "corporate events",
+    "Nigeria",
+    "premium",
+    "premium events"
+  ],
+  "author": "VeetouchEvents",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.3.0"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "get-image-colors": "^4.0.1",
+    "gsap": "^3.12.2"
+  }
+}

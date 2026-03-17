@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VeetouchEvents - Premium event planning services across Nigeria. Specializing in weddings, traditional ceremonies, corporate events, and cultural celebrations.">
+    <meta name="keywords" content="event planning, wedding planner, corporate events, Nigeria, Abuja, traditional ceremonies">
+    <meta name="author" content="VeetouchEvents">
+    <meta name="theme-color" content="#0a0a0a">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="VeetouchEvents - Premium Event Planning">
+    <meta property="og:description" content="Culturally-savvy event experiences crafted with precision and care.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://veetouchevents.com">
+    <meta property="og:image" content="/assets/images/og-image.jpg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VeetouchEvents - Premium Event Planning">
+    
+    <title>VeetouchEvents | Event Planning Nigeria</title>
+    <link rel="canonical" href="https://veetouchevents.com">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e14748',
+                        secondary: '#2a2d33',
+                        dark: '#0a0510',
+                        darker: '#050208',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- GSAP & ScrollTrigger (Deferred) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- AOS for scroll animations (Deferred) -->
+    <script defer src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    
+    <!-- Three.js for Premium 3D Hero -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css?v=2">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #e14748;
+            --secondary: #2a2d33;
+            --dark: #0a0510;
+            --darker: #050208;
+            --light: #ffffff;
+            --gray-dark: #1a1a24;
+            --gray-light: #e5e5e5;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        p, span, a, li {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--light) 0%, var(--secondary) 50%, var(--primary) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+        }
+        
+        /* Gradient Button */
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(225, 71, 72, 0.3);
+        }
+        
+        .btn-gradient:active {
+            transform: translateY(0);
+        }
+        
+        /* Button Border Gradient */
+        .btn-outline {
+            position: relative;
+            background: transparent;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-image: linear-gradient(135deg, var(--primary), var(--secondary)) 1;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(225, 71, 72, 0.5);
+                opacity: 0.5;
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(42, 45, 51, 0.6);
+                opacity: 0.8;
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 4s ease-in-out infinite;
+        }
+        
+        
+        /* Selection */
+        ::selection {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+        
+        /* Responsive Image */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 1rem;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Section Padding */
+        .section {
+            padding: 6rem 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 1.5rem;
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section - FIXED */
+        .hero {
+            margin-top: 70px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-buttons button {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 5, 16, 0.4) 0%, rgba(10, 5, 16, 0.8) 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        /* Removed secondary gradient to maintain a clean 3D feel */
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            text-align: center;
+        }
+        
+        .scroll-indicator .line {
+            width: 2px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(225, 71, 72, 0.2);
+        }
+        
+        /* Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Testimonial Slider */
+        .testimonial-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .testimonial-slide {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            position: absolute;
+            width: 100%;
+        }
+        
+        .testimonial-slide.active {
+            opacity: 1;
+            position: relative;
+        }
+        
+        /* Form */
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--light);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        select option {
+            background-color: var(--darker);
+            color: var(--light);
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(225, 71, 72, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                margin-bottom: 1rem;
+            }
+            
+            .hero p {
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .hero-buttons button {
+                width: 100%;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between h-20">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center">
+                    <img src="assets/images/Veetouch%20favicon%20logo.jpeg" alt="Veetouch Logo" class="w-full h-full object-cover">
+                </div>
+                <span class="text-lg font-bold hidden sm:inline">VeetouchEvents</span>
+            </div>
+            
+            <ul class="hidden md:flex">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#vendors">Vendors</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <button class="btn-gradient px-6 py-2 rounded-lg font-bold text-white hidden sm:block" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                Book Now
+            </button>
+            
+            <button id="mobileMenuBtn" class="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black/90 border-t border-gray-800 p-4">
+            <a href="#about" class="block py-2 hover:text-primary transition">About</a>
+            <a href="#services" class="block py-2 hover:text-primary transition">Services</a>
+            <a href="gallery.html" class="block py-2 hover:text-primary transition">Gallery</a>
+            <a href="#process" class="block py-2 hover:text-primary transition">Process</a>
+            <a href="#vendors" class="block py-2 hover:text-primary transition">Vendors</a>
+            <a href="#pricing" class="block py-2 hover:text-primary transition">Pricing</a>
+            <a href="#contact" class="block py-2 hover:text-primary transition">Contact</a>
+            <button class="btn-gradient w-full mt-4 px-6 py-2 rounded-lg font-bold text-white" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                Book Now
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="animate-fadeInUp">Seamless Events, Unforgettable Moments</h1>
+            <p class="animate-fadeInUp" style="animation-delay: 0.1s;">
+                Culturally-savvy event planning from concept to execution. Weddings, ceremonies, corporate launches, and social-impact events, all handled with precision and care across Nigeria.
+            </p>
+            
+            <div class="hero-buttons animate-fadeInUp" style="animation-delay: 0.2s;">
+                <button class="btn-gradient rounded-lg px-8 py-3 font-bold text-white" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                    Plan Your Event
+                </button>
+                <button class="btn-outline rounded-lg px-8 py-3 font-bold text-white border-2" onclick="window.location.href='gallery.html'">
+                    View Gallery
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <p class="text-sm text-gray-400 mb-2">Scroll to explore</p>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6" data-aos="fade-up">
+                    <p class="text-primary font-bold uppercase tracking-widest text-sm">About VeetouchEvents</p>
+                    <h2 class="text-4xl md:text-5xl font-bold leading-tight">Crafting Experiences That Matter</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        With a team of dedicated professionals based in Abuja, VeetouchEvents specializes in creating bespoke experiences that honor your culture, reflect your vision, and exceed expectations. From intimate gatherings to grand celebrations, we handle every detail with precision and creativity.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        We've worked with hundreds of satisfied clients across Nigeria, delivering weddings, traditional ceremonies, corporate events, and culturally significant celebrations that become cherished memories.
+                    </p>
+                    <div class="flex gap-8 pt-4">
+                        <div>
+                            <p class="text-3xl font-bold gradient-text counter" data-target="200" data-suffix="+">0</p>
+                            <p class="text-gray-400 text-sm">Events Delivered</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text counter" data-target="98" data-suffix="%">0</p>
+                            <p class="text-gray-400 text-sm">Client Satisfaction</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text counter" data-target="4" data-suffix="+">0</p>
+                            <p class="text-gray-400 text-sm">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left">
+                    <div class="w-full aspect-video bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl overflow-hidden border border-primary/20 backdrop-blur-sm">
+                        <img src="assets/images/Veetouch logo image.jpg" alt="VeetouchEvents" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Our Services</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">What We Offer</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Comprehensive event planning solutions tailored to your unique needs and vision.
+                </p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Weddings & Ceremonies</h3>
+                    <p class="text-gray-400">
+                        From traditional ceremonies to grand receptions, we create magical moments that celebrate your love and culture.
+                    </p>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Corporate Events</h3>
+                    <p class="text-gray-400">
+                        Professional conference planning, product launches, and corporate gatherings that impress.
+                    </p>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M11 5.5C11 6.33 10.33 7 9.5 7S8 6.33 8 5.5 8.67 4 9.5 4 11 4.67 11 5.5zm-9 5.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 5c-2.7 0-5-1.3-6.5-3.3-1.1 1.5-1.5 4.3-1.5 4.3s2.8.4 4.3 1.5C3 19.7 5.3 21 8 21s5-1.3 6.5-3.3c1.5-1.1 4.3-1.5 4.3-1.5s-.4-2.8-1.5-4.3C13 18.7 10.7 20 8 20c-.6 0-1.2-.1-1.8-.2.1-.3.2-.7.2-1.1 0-1.7-1.4-3-3-3s-3 1.3-3 3c0 .4.1.8.2 1.1-.6.1-1.2.2-1.8.2zm15-5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cultural Events</h3>
+                    <p class="text-gray-400">
+                        Celebrate heritage with authentically planned cultural festivals and celebrations.
+                    </p>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Event Management</h3>
+                    <p class="text-gray-400">
+                        Complete coordination from concept through execution with attention to every detail.
+                    </p>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Vendor Network</h3>
+                    <p class="text-gray-400">
+                        Access to Nigeria's best caterers, photographers, musicians, and decorators.
+                    </p>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-2.16-2.66c-.17-.21-.47-.25-.7-.09-.23.17-.27.48-.09.7l2.67 3.3c.08.1.21.16.35.16.15 0 .27-.06.36-.15l3.25-4.15c.18-.23.14-.53-.09-.71-.23-.17-.53-.13-.71.1z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Special Projects</h3>
+                    <p class="text-gray-400">
+                        Social impact events, charity galas, and unique experiences tailored to your vision.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Showcase Section (Cinematic Video Slideshow) -->
+    <section id="portfolio" class="showcase-section" aria-label="Recent Works Showcase">
+        <!-- Video Background -->
+        <div class="showcase-video-wrap">
+            <video
+                id="showcaseVideo"
+                class="showcase-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/images/img_p3_1.png"
+            >
+                <source src="assets/videos/canada-day-event-1_D91AE7aq.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Gradient Overlay -->
+        <div class="showcase-overlay"></div>
+
+        <!-- Section Label -->
+        <div class="showcase-label">
+            <span class="showcase-label-line"></span>
+            <span class="showcase-label-text">Recent Works</span>
+        </div>
+
+        <!-- Slide Content Layers -->
+        <div class="showcase-slides" id="showcaseSlides">
+            <!-- Slide 0 -->
+            <div class="showcase-slide showcase-slide--active" data-slide="0">
+                <div class="showcase-slide-content">
+                    <span class="showcase-event-type">Cultural Celebration</span>
+                    <h2 class="showcase-title">Canada Day<br>Celebration</h2>
+                        <span class="showcase-meta-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Abuja, Nigeria
+                        </span>
+                    <p class="showcase-desc">A festive celebration of Canadian heritage and community spirit in Abuja. Featuring live entertainment, cultural exhibits, and a premium reception hosted by VeetouchEvents.</p>
+                </div>
+            </div>
+
+            <!-- Slide 1 -->
+            <div class="showcase-slide" data-slide="1">
+                <div class="showcase-slide-content">
+                    <span class="showcase-event-type">Corporate Reception</span>
+                    <h2 class="showcase-title">Julius berger farewell and<br>welcome reception dinner</h2>
+                        <span class="showcase-meta-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Abuja, Nigeria
+                        </span>
+                    <p class="showcase-desc">An prestigious evening reception for Julius Berger, meticulously coordinated by our team. A sophisticated blend of diplomatic protocol and corporate elegance.</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 (IFFIZI) -->
+            <div class="showcase-slide" data-slide="2">
+                <div class="showcase-slide-content">
+                    <span class="showcase-event-type">Runway Fashion Event</span>
+                    <h2 class="showcase-title">IFFIZI<br>Runway Show</h2>
+                        <span class="showcase-meta-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Abuja, Nigeria
+                        </span>
+                    <p class="showcase-desc">An avant-garde fashion showcase for IFFIZI, featuring the latest runway trends and high-fashion production. A masterclass in lighting, stage design, and rhythmic coordination.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="showcase-nav">
+            <button class="showcase-nav-btn showcase-nav-prev" id="showcasePrev" aria-label="Previous slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="showcase-nav-btn showcase-nav-next" id="showcaseNext" aria-label="Next slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+
+        <!-- Bottom Bar: Dots + Progress -->
+        <div class="showcase-bottom">
+            <div class="showcase-dots" id="showcaseDots" role="tablist" aria-label="Slide navigation" style="gap: 1rem;">
+                <button class="showcase-dot showcase-dot--active" data-dot="0" role="tab" aria-selected="true" aria-label="Go to slide 1"></button>
+                <button class="showcase-dot" data-dot="1" role="tab" aria-selected="false" aria-label="Go to slide 2"></button>
+                <button class="showcase-dot" data-dot="2" role="tab" aria-selected="false" aria-label="Go to slide 3"></button>
+            </div>
+            <div class="showcase-progress">
+                <div class="showcase-progress-bar" id="showcaseProgress"></div>
+            </div>
+            <div class="showcase-counter">
+                <span class="showcase-counter-current" id="showcaseCurrentNum">01</span>
+                <span class="showcase-counter-sep">/</span>
+                <span class="showcase-counter-total">03</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Gallery Section -->
+    <section id="gallery" class="section bg-black/95 border-b border-gray-900 pb-20">
+        <div class="container container-full">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Visual Journey</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Event Gallery</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="columns-2 md:columns-3 lg:columns-3 gap-4 space-y-4" id="imageGallery">
+                <!-- Gallery Item 1 -->
+                <div class="break-inside-avoid overflow-hidden rounded-xl group relative cursor-pointer" data-aos="fade-up">
+                    <img src="assets/images/img_p2_2.png" loading="lazy" alt="Veetouch Event" class="w-full h-auto transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="break-inside-avoid overflow-hidden rounded-xl group relative cursor-pointer" data-aos="fade-up" data-aos-delay="50">
+                    <img src="assets/images/img_p2_3.png" loading="lazy" alt="Veetouch Event" class="w-full h-auto transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="break-inside-avoid overflow-hidden rounded-xl group relative cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <img src="assets/images/img_p2_4.png" loading="lazy" alt="Veetouch Event" class="w-full h-auto transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="break-inside-avoid overflow-hidden rounded-xl group relative cursor-pointer" data-aos="fade-up" data-aos-delay="150">
+                    <img src="assets/images/img_p2_5.png" loading="lazy" alt="Veetouch Event" class="w-full h-auto transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="break-inside-avoid overflow-hidden rounded-xl group relative cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <img src="assets/images/img_p2_6.png" loading="lazy" alt="Veetouch Event" class="w-full h-auto transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 6 -->
+                <div class="break-inside-avoid overflow-hidden rounded-xl group relative cursor-pointer" data-aos="fade-up">
+                    <img src="assets/images/img_p2_7.png" loading="lazy" alt="Veetouch Event" class="w-full h-auto transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View More Hook -->
+            <div class="text-center mt-12">
+                <a href="gallery.html" class="btn-outline inline-block px-10 py-3 rounded-full text-white font-bold hover:bg-white/5 transition duration-300">
+                    Explore Full Archive
+                </a>
+            </div>
+        </div>
+    </section>
+    <section id="process" class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Our Process</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">How We Work</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Five simple steps to bring your vision to life.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                <div class="relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white mb-4 relative z-10">
+                            1
+                        </div>
+                        <h3 class="text-lg font-bold text-center mb-2">Consultation</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            Meet with our team to discuss your vision, budget, and timeline.
+                        </p>
+                    </div>
+                    <div class="hidden md:block absolute top-16 left-[110%] w-12 h-1 bg-gradient-to-r from-primary to-secondary"></div>
+                </div>
+                
+                <div class="relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white mb-4 relative z-10">
+                            2
+                        </div>
+                        <h3 class="text-lg font-bold text-center mb-2">Planning</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            We create a detailed plan with timelines, vendors, and logistics.
+                        </p>
+                    </div>
+                    <div class="hidden md:block absolute top-16 left-[110%] w-12 h-1 bg-gradient-to-r from-primary to-secondary"></div>
+                </div>
+                
+                <div class="relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white mb-4 relative z-10">
+                            3
+                        </div>
+                        <h3 class="text-lg font-bold text-center mb-2">Coordination</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            Manage all vendors and ensure every detail aligns with your vision.
+                        </p>
+                    </div>
+                    <div class="hidden md:block absolute top-16 left-[110%] w-12 h-1 bg-gradient-to-r from-primary to-secondary"></div>
+                </div>
+                
+                <div class="relative" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white mb-4 relative z-10">
+                            4
+                        </div>
+                        <h3 class="text-lg font-bold text-center mb-2">Execution</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            We're on-site managing every aspect of your event in real-time.
+                        </p>
+                    </div>
+                    <div class="hidden md:block absolute top-16 left-[110%] w-12 h-1 bg-gradient-to-r from-primary to-secondary"></div>
+                </div>
+                
+                <div class="relative" data-aos="fade-up" data-aos-delay="500">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white mb-4 relative z-10">
+                            5
+                        </div>
+                        <h3 class="text-lg font-bold text-center mb-2">Follow-up</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            Gather feedback and ensure you have memories to cherish forever.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendors Section -->
+    <section id="vendors" class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Our Partners</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Premium Vendor Network</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Vetted professionals ready to bring your event to life.
+                </p>
+            </div>
+            
+            <div class="vendor-marquee">
+                <!-- Top Row (Reverse Scroll) -->
+                <div class="vendor-track track-reverse">
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                    <!-- Clones for infinite effect -->
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                    <!-- Extra Clones for wider screens -->
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                </div>
+
+                <!-- Bottom Row (Forward Scroll) -->
+                <div class="vendor-track">
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                    <!-- Clones for infinite effect -->
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                    <!-- Extra Clones for wider screens -->
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stackit%20logo.jpg" alt="Stackit">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Moving%20surface%20logo.jpg" alt="Moving Surface">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/9997%20events%20logo.jpg" alt="9997 Luxury Event">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Stoic%20logo.jpg" alt="Stoic">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Ene%20naija%20logo.jpg" alt="Ene Naija">
+                    </div>
+                    <div class="vendor-brand">
+                        <img src="assets/images/Dynamic%20logo.jpg" alt="Dynamic Logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bespoke Experience Section -->
+    <section id="pricing" class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Investment</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Bespoke Excellence</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    We don't offer packages. We curate one-of-a-kind experiences where every element is tailored exclusively to your vision and heritage.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Concept Card -->
+                <div class="card p-8 group relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-16 translate-x-16 group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-xl mb-8 flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Signature Artistry</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Complete event design and architectural planning. We translate your story into a visual masterpiece through meticulous mood curation, custom flooring, and artisanal lighting.
+                    </p>
+                </div>
+                
+                <!-- Command Card -->
+                <div class="card p-8 group relative overflow-hidden border-2 border-primary/30" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -translate-y-16 translate-x-16 group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-xl mb-8 flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Full-Spectrum Command</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        The ultimate white-glove service. From guest list management to global vendor logistics, we orchestrate every moving part so you can be a guest at your own event.
+                    </p>
+                </div>
+                
+                <!-- Consulting Card -->
+                <div class="card p-8 group relative overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-16 translate-x-16 group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-xl mb-8 flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Strategic Consulting</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        For those who need a roadmap but want to steer. We provide professional vendor vetting, budget allocation strategies, and logistical playbooks for your execution.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <button class="btn-gradient rounded-lg px-12 py-4 font-bold text-white text-lg shadow-xl" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                    Book a Private Consultation
+                </button>
+                <p class="mt-6 text-gray-500 text-sm">Every Veetouch experience begins with a conversation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Testimonials</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">What Our Clients Say</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Real stories from satisfied couples and event organizers.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">
+                        "VeetouchEvents made our wedding dream a reality. From planning to execution, they were professional, creative, and attentive to every detail. Our guests still talk about it!"
+                    </p>
+                    <div>
+                        <p class="font-bold">Rasheed and Fatima</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">
+                        "We needed a fashion event coordinated in a few weeks. VeetouchEvents delivered beyond our expectations with seamless execution and impressive attention to detail"
+                    </p>
+                    <div>
+                        <p class="font-bold">Mr Dennis</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">
+                        "Their understanding of culture and traditions in general combined with modern event design made our event absolutely magical. Highly recommended!"
+                    </p>
+                    <div>
+                        <p class="font-bold">Mr Christoff</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section bg-gradient-to-br from-dark-900/20 to-darker-900/20 border-b border-gray-900">
+        <div class="container text-center" data-aos="fade-up">
+            <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Ready to Create Something Unforgettable?</h2>
+            <p class="text-gray-300 max-w-2xl mx-auto text-lg mb-8">
+                Let's discuss your vision and bring it to life with precision and creativity.
+            </p>
+            <button class="btn-gradient rounded-lg px-8 py-4 font-bold text-white text-lg" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                Start Planning Today
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-black border-b border-gray-900">
+        <div class="container">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Get In Touch</p>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Contact Us</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Reach out for a free consultation. We'd love to hear about your event!
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="card text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.92 7.02C17.45 6.18 16.36 5.74 15.13 5.74c-1.86 0-3.58 1.31-3.9 3.1h-.3c-.32-1.79-2.04-3.1-3.9-3.1-1.23 0-2.32.44-2.79 1.28C3.25 8.26 3 9.21 3 10.55v5.8c0 5.05 3.41 9.5 8 9.5s8-4.45 8-9.5v-5.8c0-1.34-.25-2.29-.08-3.53zm-5.92 12.1c0 1.1-.9 2-2 2s-2-.9-2-2c0-1.1.9-2 2-2 1.1 0 2 .9 2 2zm0-4c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Location</h3>
+                    <p class="text-gray-400">
+                        Abuja, Nigeria<br>
+                        Chantal plaza durumi<br>
+                        Opposite living Faith church<br>
+                        (Serving nationwide)
+                    </p>
+                </div>
+                
+                <div class="card text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Phone</h3>
+                    <p class="text-gray-400">
+                        +234 703 606 1232
+                    </p>
+                </div>
+                
+                <div class="card text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Email</h3>
+                    <p class="text-gray-400">
+                        veetouchglobalservices751@gmail.com
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div id="contactForm" class="max-w-2xl mx-auto" data-aos="fade-up">
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                    
+                    <form id="contactFormElement" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Your Name</label>
+                                <input type="text" id="name" placeholder="John Doe" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Your Email</label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+234 703 606 0000" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Event Type (Optional)</label>
+                            <select id="eventType">
+                                <option value="">Select an event type...</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="traditional">Traditional Ceremony</option>
+                                <option value="cultural">Cultural Event</option>
+                                <option value="social">Social Impact Event</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Event Date (Optional)</label>
+                            <input type="date" id="eventDate">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Tell us about your event</label>
+                            <textarea id="message" placeholder="Share your vision and any specific requirements..." rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-gradient rounded-lg px-6 py-3 font-bold text-white">
+                            Send Message
+                        </button>
+                    </form>
+                    
+                    <div id="formMessage" class="mt-4 text-center text-green-400 hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center">
+                            <img src="assets/images/Veetouch%20favicon%20logo.jpeg" alt="Veetouch Logo" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-lg font-bold">VeetouchEvents</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Premium event planning for unforgettable moments across Nigeria.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#services" class="hover:text-primary transition">Weddings</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Corporate</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Traditional Ceremonies</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Cultural Events</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#about" class="hover:text-primary transition">About</a></li>
+                        <li><a href="gallery.html" class="hover:text-primary transition">Gallery</a></li>
+                        <li><a href="#pricing" class="hover:text-primary transition">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/veetouchevent/reels/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-primary transition flex items-center justify-center" title="Follow us on Instagram">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.85-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 VeetouchEvents. All rights reserved. | <a href="privacy-policy.html" class="hover:text-primary transition">Privacy Policy</a> | <a href="terms-of-service.html" class="hover:text-primary transition">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js?v=2"></script>
+    
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    
+</body>
+</html>

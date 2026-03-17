@@ -1,0 +1,588 @@
+/* ========================================
+   VEETOUCHEVENTS - CUSTOM STYLES
+   Premium Event Planning Website
+   ======================================== */
+
+/* Font Families */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-poppins {
+    font-family: 'Poppins', cursive;
+}
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ========================================
+   SMOOTH SCROLL BEHAVIOR
+   ======================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   HERO ANIMATIONS
+   ======================================== */
+
+/* Hero Title Animation */
+.hero-title {
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Subtitle */
+.hero-subtitle {
+    animation: slideInUp 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+}
+
+/* Hero CTA Buttons */
+.hero-cta {
+    animation: slideInUp 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.hero-cta:hover::before {
+    left: 100%;
+}
+
+/* ========================================
+   PARALLAX & SCROLL ANIMATIONS
+   ======================================== */
+
+/* Scroll Indicator */
+.scroll-indicator {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Service Card Hover Effect */
+.service-card {
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(168, 85, 247, 0.1));
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    border-radius: 1rem;
+    pointer-events: none;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+/* ========================================
+   PORTFOLIO ANIMATIONS
+   ======================================== */
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.portfolio-item:hover::after {
+    opacity: 1;
+}
+
+.portfolio-item img {
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.15) rotate(0.5deg);
+}
+
+/* ========================================
+   PRICING CARDS
+   ======================================== */
+
+.pricing-card {
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(168, 85, 247, 0.8);
+}
+
+/* Popular Badge Animation */
+.pricing-card > div > div:first-child {
+    animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ========================================
+   TESTIMONIAL ANIMATIONS
+   ======================================== */
+
+.testimonial-card {
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.15);
+}
+
+/* Star Rating Animation */
+.testimonial-card .flex.items-center.gap-1 {
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover .flex.items-center.gap-1 span {
+    animation: starTwinkle 0.6s ease;
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   VENDOR CARDS
+   ======================================== */
+
+.vendor-card {
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.vendor-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(168, 85, 247, 0.6);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.15);
+}
+
+/* ========================================
+   COUNTER ANIMATIONS
+   ======================================== */
+
+.counter {
+    animation: countUp 2s ease-out forwards;
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   FORM ANIMATIONS
+   ======================================== */
+
+input, select, textarea {
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+input:focus, select:focus, textarea:focus {
+    background-color: rgba(88, 28, 135, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.15);
+}
+
+input::placeholder {
+    transition: color 0.3s ease;
+}
+
+input:focus::placeholder {
+    color: rgba(168, 85, 247, 0.5);
+}
+
+/* ========================================
+   BUTTON ANIMATIONS
+   ======================================== */
+
+button:not([type="submit"]) {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+button:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   NAVIGATION ANIMATIONS
+   ======================================== */
+
+#navbar {
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-link {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    transition: width 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ========================================
+   GLASSMORPHISM EFFECT
+   ======================================== */
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   GRADIENT OVERLAYS
+   ======================================== */
+
+.gradient-overlay {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+    backdrop-filter: blur(20px);
+}
+
+/* ========================================
+   TEXT ANIMATIONS
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', cursive;
+}
+
+/* Gradient Text Animation */
+.gradient-text {
+    background: linear-gradient(90deg, #ffffff, #a855f7, #ec4899, #ffffff);
+    background-size: 200% 100%;
+    animation: gradientFlow 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ========================================
+   RESPONSIVE ANIMATIONS
+   ======================================== */
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .portfolio-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a855f7, #ec4899);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #c084fc, #f472b6);
+}
+
+/* ========================================
+   UTILITY ANIMATIONS
+   ======================================== */
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.scale-in {
+    animation: scaleIn 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   SELECTION STYLING
+   ======================================== */
+
+::selection {
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    color: white;
+}
+
+::-moz-selection {
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    color: white;
+}
+
+/* ========================================
+   LOADING ANIMATION
+   ======================================== */
+
+.loading-pulse {
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   ENHANCED HOVER STATES
+   ======================================== */
+
+a {
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #a855f7;
+}
+
+/* ========================================
+   DARK MODE SUPPORT
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        color-scheme: dark;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    #navbar,
+    #final-cta {
+        display: none;
+    }
+}
