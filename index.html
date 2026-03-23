@@ -504,155 +504,164 @@
             box-shadow: 0 0 20px rgba(225, 71, 72, 0.2);
         }
         
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                margin-bottom: 1rem;
-            }
-            
-            .hero p {
-                margin-bottom: 1.5rem;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-            
-            .hero-buttons button {
-                width: 100%;
-            }
-            
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-        }
+        /* Legacy overrides removed - Tailwind and main.css now handle all styling */
     </style>
 </head>
 <body>
     
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container flex items-center justify-between h-20">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center">
-                    <img src="assets/images/Veetouch%20favicon%20logo.jpeg" alt="Veetouch Logo" class="w-full h-full object-cover">
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-[60] transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center border border-white/10 bg-white/5">
+                        <img src="assets/images/Veetouch%20favicon%20logo.jpeg" alt="Veetouch Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xl font-bold tracking-tight gradient-text">VeetouchEvents</span>
                 </div>
-                <span class="text-lg font-bold hidden sm:inline">VeetouchEvents</span>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden lg:flex items-center gap-8">
+                    <li><a href="#about" class="text-sm font-medium hover:text-primary transition-colors">About</a></li>
+                    <li><a href="#services" class="text-sm font-medium hover:text-primary transition-colors">Services</a></li>
+                    <li><a href="gallery.html" class="text-sm font-medium hover:text-primary transition-colors">Gallery</a></li>
+                    <li><a href="#process" class="text-sm font-medium hover:text-primary transition-colors">Process</a></li>
+                    <li><a href="#vendors" class="text-sm font-medium hover:text-primary transition-colors">Vendors</a></li>
+                    <li><a href="#pricing" class="text-sm font-medium hover:text-primary transition-colors">Pricing</a></li>
+                    <li><a href="#contact" class="text-sm font-medium hover:text-primary transition-colors">Contact</a></li>
+                </ul>
+                
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center">
+                    <button class="btn-gradient px-7 py-2.5 rounded-full font-bold text-sm text-white shadow-lg shadow-primary/20" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                        Book Now
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="lg:hidden p-2 text-white focus:outline-none group" aria-label="Toggle Menu">
+                    <div class="w-6 h-5 relative flex flex-col justify-between">
+                        <span id="bar-1" class="w-full h-0.5 bg-current transition-all duration-300 origin-center"></span>
+                        <span id="bar-2" class="w-full h-0.5 bg-current transition-all duration-300"></span>
+                        <span id="bar-3" class="w-full h-0.5 bg-current transition-all duration-300 origin-center"></span>
+                    </div>
+                </button>
             </div>
-            
-            <ul class="hidden md:flex">
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="#process">Process</a></li>
-                <li><a href="#vendors">Vendors</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            
-            <button class="btn-gradient px-6 py-2 rounded-lg font-bold text-white hidden sm:block" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
-                Book Now
-            </button>
-            
-            <button id="mobileMenuBtn" class="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-        </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-black/90 border-t border-gray-800 p-4">
-            <a href="#about" class="block py-2 hover:text-primary transition">About</a>
-            <a href="#services" class="block py-2 hover:text-primary transition">Services</a>
-            <a href="gallery.html" class="block py-2 hover:text-primary transition">Gallery</a>
-            <a href="#process" class="block py-2 hover:text-primary transition">Process</a>
-            <a href="#vendors" class="block py-2 hover:text-primary transition">Vendors</a>
-            <a href="#pricing" class="block py-2 hover:text-primary transition">Pricing</a>
-            <a href="#contact" class="block py-2 hover:text-primary transition">Contact</a>
-            <button class="btn-gradient w-full mt-4 px-6 py-2 rounded-lg font-bold text-white" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
-                Book Now
-            </button>
         </div>
     </nav>
 
+    <!-- Mobile Side Menu -->
+    <div id="mobile-side-menu" class="fixed inset-0 z-[100] invisible">
+        <!-- Backdrop -->
+        <div id="menu-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-500"></div>
+        
+        <!-- Menu Content -->
+        <div id="menu-content" class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-darker border-l border-white/5 translate-x-full transition-transform duration-500 ease-out flex flex-col">
+            <nav class="flex-grow overflow-y-auto pt-28 pb-8 px-6">
+                <ul class="flex flex-col gap-6">
+                    <li><a href="#about" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">About</a></li>
+                    <li><a href="#services" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">Services</a></li>
+                    <li><a href="gallery.html" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">Gallery</a></li>
+                    <li><a href="#process" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">Process</a></li>
+                    <li><a href="#vendors" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">Vendors</a></li>
+                    <li><a href="#pricing" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">Pricing</a></li>
+                    <li><a href="#contact" class="mobile-link text-2xl font-bold hover:text-primary transition-colors block">Contact</a></li>
+                </ul>
+                
+                <div class="mt-12 pt-8 border-t border-white/5">
+                    <button class="btn-gradient w-full py-4 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+                        Book Now
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="animate-fadeInUp">Seamless Events, Unforgettable Moments</h1>
-            <p class="animate-fadeInUp" style="animation-delay: 0.1s;">
+    <section class="hero relative min-h-screen flex flex-col items-center justify-center overflow-hidden py-20">
+        <div class="hero-content relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight mb-8 animate-fadeInUp">
+                Seamless Events,<br><span class="gradient-text">Unforgettable Moments</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed animate-fadeInUp" style="animation-delay: 0.1s;">
                 Culturally-savvy event planning from concept to execution. Weddings, ceremonies, corporate launches, and social-impact events, all handled with precision and care across Nigeria.
             </p>
             
-            <div class="hero-buttons animate-fadeInUp" style="animation-delay: 0.2s;">
-                <button class="btn-gradient rounded-lg px-8 py-3 font-bold text-white" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+            <div class="hero-buttons flex flex-wrap justify-center gap-6 mb-16">
+                <button class="btn-gradient px-10 py-4 rounded-full font-bold text-lg shadow-2xl shadow-primary/30 transform hover:scale-105 transition-all" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
                     Plan Your Event
                 </button>
-                <button class="btn-outline rounded-lg px-8 py-3 font-bold text-white border-2" onclick="window.location.href='gallery.html'">
+                <button class="btn-outline px-10 py-4 rounded-full font-bold text-lg border-white/20 hover:border-primary transition-all backdrop-blur-sm" onclick="window.location.href='gallery.html'">
                     View Gallery
                 </button>
             </div>
         </div>
-        
-        <div class="scroll-indicator">
-            <p class="text-sm text-gray-400 mb-2">Scroll to explore</p>
-            <div class="line"></div>
+
+        <!-- Scroll Indicator - Hidden on very short screens to avoid overlap -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-bounce opacity-40 hover:opacity-100 transition-opacity hidden sm:flex">
+            <span class="text-[9px] uppercase tracking-[0.6em] text-white font-bold whitespace-nowrap">Explore</span>
+            <div class="w-[1px] h-10 bg-gradient-to-b from-primary to-transparent"></div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section bg-black border-b border-gray-900">
-        <div class="container">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6" data-aos="fade-up">
-                    <p class="text-primary font-bold uppercase tracking-widest text-sm">About VeetouchEvents</p>
-                    <h2 class="text-4xl md:text-5xl font-bold leading-tight">Crafting Experiences That Matter</h2>
-                    <p class="text-gray-400 leading-relaxed">
-                        With a team of dedicated professionals based in Abuja, VeetouchEvents specializes in creating bespoke experiences that honor your culture, reflect your vision, and exceed expectations. From intimate gatherings to grand celebrations, we handle every detail with precision and creativity.
-                    </p>
-                    <p class="text-gray-400 leading-relaxed">
-                        We've worked with hundreds of satisfied clients across Nigeria, delivering weddings, traditional ceremonies, corporate events, and culturally significant celebrations that become cherished memories.
-                    </p>
-                    <div class="flex gap-8 pt-4">
-                        <div>
-                            <p class="text-3xl font-bold gradient-text counter" data-target="200" data-suffix="+">0</p>
-                            <p class="text-gray-400 text-sm">Events Delivered</p>
+    <section id="about" class="py-20 md:py-32 bg-darker overflow-hidden border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8" data-aos="fade-up">
+                    <div class="space-y-4">
+                        <span class="text-primary font-bold uppercase tracking-[0.3em] text-xs">About VeetouchEvents</span>
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Crafting Experiences <br><span class="gradient-text">That Matter</span></h2>
+                    </div>
+                    <div class="space-y-6">
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                            With a team of dedicated professionals based in Abuja, VeetouchEvents specializes in creating bespoke experiences that honor your culture, reflect your vision, and exceed expectations. From intimate gatherings to grand celebrations, we handle every detail with precision and creativity.
+                        </p>
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                            We've worked with hundreds of satisfied clients across Nigeria, delivering weddings, traditional ceremonies, corporate events, and culturally significant celebrations that become cherished memories.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6 pt-6">
+                        <div class="space-y-1">
+                            <p class="text-3xl sm:text-4xl font-bold gradient-text counter" data-target="200" data-suffix="+">0</p>
+                            <p class="text-white/50 text-xs uppercase tracking-wider font-medium">Events</p>
                         </div>
-                        <div>
-                            <p class="text-3xl font-bold gradient-text counter" data-target="98" data-suffix="%">0</p>
-                            <p class="text-gray-400 text-sm">Client Satisfaction</p>
+                        <div class="space-y-1">
+                            <p class="text-3xl sm:text-4xl font-bold gradient-text counter" data-target="98" data-suffix="%">0</p>
+                            <p class="text-white/50 text-xs uppercase tracking-wider font-medium">Happy</p>
                         </div>
-                        <div>
-                            <p class="text-3xl font-bold gradient-text counter" data-target="4" data-suffix="+">0</p>
-                            <p class="text-gray-400 text-sm">Years Experience</p>
+                        <div class="space-y-1">
+                            <p class="text-3xl sm:text-4xl font-bold gradient-text counter" data-target="4" data-suffix="+">0</p>
+                            <p class="text-white/50 text-xs uppercase tracking-wider font-medium">Years</p>
                         </div>
                     </div>
                 </div>
                 
                 <div class="relative" data-aos="fade-left">
-                    <div class="w-full aspect-video bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl overflow-hidden border border-primary/20 backdrop-blur-sm">
-                        <img src="assets/images/Veetouch logo image.jpg" alt="VeetouchEvents" class="w-full h-full object-cover" loading="lazy">
+                    <div class="aspect-square bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative z-10">
+                        <img src="assets/images/Veetouch logo image.jpg" alt="VeetouchEvents" class="w-full h-full object-cover">
                     </div>
-                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-12 -right-12 w-64 h-64 bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
+                    <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-secondary/20 rounded-full blur-[100px] pointer-events-none"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="section bg-black border-b border-gray-900">
-        <div class="container">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Our Services</p>
-                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">What We Offer</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
-                    Comprehensive event planning solutions tailored to your unique needs and vision.
+    <section id="services" class="py-20 md:py-32 bg-dark border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                <span class="text-primary font-bold uppercase tracking-[0.3em] text-xs mb-4 block">Our Expertise</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] mb-8">Elevated Event <span class="gradient-text">Experiences</span></h2>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Comprehensive event planning solutions tailored to your unique needs and vision. We handle the complexity, you enjoy the moments.
                 </p>
             </div>
             
-            <div class="grid-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="card" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-[5px] mb-4 flex items-center justify-center">
                         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
@@ -717,7 +726,7 @@
     </section>
 
     <!-- Event Showcase Section (Cinematic Video Slideshow) -->
-    <section id="portfolio" class="showcase-section" aria-label="Recent Works Showcase">
+    <section id="portfolio" class="showcase-section relative bg-darker overflow-hidden" aria-label="Recent Works Showcase">
         <!-- Video Background -->
         <div class="showcase-video-wrap">
             <video
@@ -887,18 +896,6 @@
             </div>
         </div>
     </section>
-    <section id="process" class="section bg-black border-b border-gray-900">
-        <div class="container">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Our Process</p>
-                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">How We Work</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
-                    Five simple steps to bring your vision to life.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-                <div class="relative" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex flex-col items-center">
                         <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white mb-4 relative z-10">
                             1
@@ -1310,7 +1307,7 @@
                         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Email</h3>
-                    <p class="text-gray-400">
+                    <p class="text-gray-400 break-all">
                         veetouchglobalservices751@gmail.com
                     </p>
                 </div>
@@ -1400,25 +1397,6 @@
                 
                 <div>
                     <h4 class="font-bold mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-gray-400 text-sm">
-                        <li><a href="#about" class="hover:text-primary transition">About</a></li>
-                        <li><a href="gallery.html" class="hover:text-primary transition">Gallery</a></li>
-                        <li><a href="#pricing" class="hover:text-primary transition">Pricing</a></li>
-                        <li><a href="#contact" class="hover:text-primary transition">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="font-bold mb-4">Follow Us</h4>
-                    <div class="flex gap-4">
-                        <a href="https://www.instagram.com/veetouchevent/reels/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-primary transition flex items-center justify-center" title="Follow us on Instagram">
-                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.85-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-900 pt-8 text-center text-gray-400 text-sm">
                 <p>&copy; 2026 VeetouchEvents. All rights reserved. | <a href="privacy-policy.html" class="hover:text-primary transition">Privacy Policy</a> | <a href="terms-of-service.html" class="hover:text-primary transition">Terms of Service</a></p>
             </div>
         </div>

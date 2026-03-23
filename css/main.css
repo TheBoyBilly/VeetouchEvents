@@ -6,12 +6,15 @@
 :root {
     --primary: #e14748; /* Logo Red */
     --secondary: #2a2d33; /* Logo Navy */
-    --dark: #0a0510; /* Maintaining the dark theme background */
+    --dark: #0a0510;
     --darker: #050208;
     --light: #ffffff;
     --gray-dark: #1a1a24;
     --gray-light: #e5e5e5;
 }
+
+.bg-dark { background-color: var(--dark); }
+.bg-darker { background-color: var(--darker); }
 
 /* =============================================================================
    RESET & GLOBAL STYLES
@@ -196,14 +199,72 @@ button {
     }
 }
 
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* =============================================================================
+   VENDOR MARQUEE
+   ============================================================================= */
+
+.vendor-marquee {
+    position: relative;
+    width: 100%;
+    padding: 2rem 0;
+    overflow: hidden;
+}
+
+.vendor-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+    gap: 3rem;
+    padding-bottom: 2rem;
+}
+
+.track-reverse {
+    animation: scroll-reverse 40s linear infinite;
+}
+
+.vendor-brand {
+    width: 240px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vendor-brand:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-8px) scale(1.05);
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.vendor-brand img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+}
 @keyframes glow {
     0%, 100% {
-        box-shadow: 0 0 20px rgba(225, 71, 72, 0.5);
-        opacity: 0.5;
+        box-shadow: 0 0 20px rgba(225, 71, 72, 0.2);
     }
     50% {
-        box-shadow: 0 0 40px rgba(42, 45, 51, 0.6);
-        opacity: 0.8;
+        box-shadow: 0 0 40px rgba(225, 71, 72, 0.5);
     }
 }
 
@@ -258,48 +319,16 @@ button {
 }
 
 /* =============================================================================
-   CONTAINER & LAYOUT
+   TAILWIND AUGMENTATION
    ============================================================================= */
-
-.container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    width: 100%;
-}
-
-@media (max-width: 768px) {
-    .container {
-        padding: 0 1rem;
-    }
-}
-
-.flexbox {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.grid {
-    display: grid;
-    gap: 2rem;
-}
+/* Tailwind already handles container, flex, and grid. These classes are now handled by utility classes in index.html */
 
 /* =============================================================================
    NAVIGATION BAR
    ============================================================================= */
 
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background: rgba(10, 10, 10, 0.85);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     transition: all 0.3s ease;
-    padding: 0.75rem 0;
 }
 
 .navbar .flex {
@@ -362,49 +391,35 @@ button {
     }
 }
 
-/* Mobile Menu Toggle */
-#mobileMenuBtn {
-    display: none;
+/* Hamburger Menu Animation */
+#menu-toggle #bar-1,
+#menu-toggle #bar-2,
+#menu-toggle #bar-3 {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (max-width: 768px) {
-    #mobileMenuBtn {
-        display: block;
-    }
+#menu-toggle.is-active #bar-1 {
+    transform: translateY(9px) rotate(45deg);
 }
 
-#mobileMenu {
-    background: rgba(10, 10, 10, 0.95);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 1rem;
+#menu-toggle.is-active #bar-2 {
+    opacity: 0;
+    transform: translateX(-20px);
 }
 
-#mobileMenu a {
-    display: block;
-    padding: 0.75rem 0;
-    font-size: 0.9rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+#menu-toggle.is-active #bar-3 {
+    transform: translateY(-9px) rotate(-45deg);
 }
 
-#mobileMenu a:hover {
-    color: var(--primary);
-}
+/* Mobile menu now handled by Tailwind and main.js */
 
 /* =============================================================================
    HERO SECTION - FIXED LAYOUT
    ============================================================================= */
 
 .hero {
-    position: relative;
-    margin-top: 70px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     overflow: visible;
     z-index: 1;
-    padding-bottom: 4rem;
 }
 
 .hero::before {
@@ -450,118 +465,9 @@ button {
 .hero-content {
     position: relative;
     z-index: 20;
-    text-align: center;
-    max-width: 1000px;
-    width: 100%;
-    padding: 2rem;
 }
 
-.hero h1 {
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    color: var(--light);
-    word-spacing: 0.1em;
-}
-
-.hero p {
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    color: #b0b0b0;
-    margin-bottom: 2.5rem;
-    line-height: 1.7;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: center;
-    margin-bottom: 6rem;
-}
-
-.hero-buttons button {
-    padding: 1.125rem 2.5rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    min-width: fit-content;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 20;
-    text-align: center;
-    animation: bounce 2s ease-in-out infinite;
-}
-
-.scroll-indicator .line {
-    width: 2px;
-    height: 30px;
-    background: rgba(255, 255, 255, 0.3);
-    display: inline-block;
-    margin: 0.5rem auto 0;
-    animation: fadeInOut 2s ease-in-out infinite;
-}
-
-@keyframes bounce {
-    0%, 100% {
-        transform: translateX(-50%) translateY(0);
-    }
-    50% {
-        transform: translateX(-50%) translateY(-8px);
-    }
-}
-
-@media (max-width: 768px) {
-    .hero {
-        margin-top: 60px;
-        min-height: 90vh;
-    }
-
-    .hero h1 {
-        margin-bottom: 1rem;
-    }
-
-    .hero p {
-        font-size: 1rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .hero-buttons button {
-        width: 100%;
-    }
-}
-
-/* =============================================================================
-   CARDS & COMPONENTS
-   ============================================================================= */
-
-.card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1rem;
-    padding: 2rem;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-}
+/* Card base styles replaced by Tailwind in index.html */
 
 .card:hover {
     background: rgba(255, 255, 255, 0.08);
@@ -707,69 +613,7 @@ textarea {
     }
 }
 
-.text-center {
-    text-align: center;
-}
-
-.items-center {
-    align-items: center;
-}
-
-.justify-center {
-    justify-content: center;
-}
-
-.flex {
-    display: flex;
-}
-
-.items-center {
-    align-items: center;
-}
-
-.justify-between {
-    justify-content: space-between;
-}
-
-h-20 {
-    height: 5rem;
-}
-
-.w-full {
-    width: 100%;
-}
-
-.h-auto {
-    height: auto;
-}
-
-.gap-2 {
-    gap: 0.5rem;
-}
-
-.gap-4 {
-    gap: 1rem;
-}
-
-.gap-8 {
-    gap: 2rem;
-}
-
-.mb-2 { margin-bottom: 0.5rem; }
-.mb-4 { margin-bottom: 1rem; }
-.mb-6 { margin-bottom: 1.5rem; }
-.mb-8 { margin-bottom: 2rem; }
-.mt-4 { margin-top: 1rem; }
-.mt-8 { margin-top: 2rem; }
-
-.px-2 { padding: 0 0.5rem; }
-.px-4 { padding: 0 1rem; }
-.px-6 { padding: 0 1.5rem; }
-.py-2 { padding: 0.5rem 0; }
-.py-4 { padding: 1rem 0; }
-
-.border-b { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-.border-t { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+/* Basic utilities moved to Tailwind in index.html */
 
 /* =============================================================================
    RESPONSIVE IMAGE & VIDEO
@@ -779,7 +623,6 @@ img, video {
     max-width: 100%;
     height: auto;
     display: block;
-    border-radius: 1rem;
 }
 
 .aspect-video {
@@ -1333,110 +1176,7 @@ img, video {
     }
 }
 
-/* Endless Logo Marquee for Vendors */
-.vendor-marquee {
-    width: 100%;
-    overflow: hidden;
-    padding: 3rem 0;
-    position: relative;
-    background: rgba(255, 255, 255, 0.015);
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-}
-
-.vendor-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-scroll 8s linear infinite; /* Recalculated for 25% jump */
-    will-change: transform;
-}
-
-.track-reverse {
-    animation-direction: reverse;
-    animation-duration: 10s;
-}
-
-.vendor-brand {
-    flex-shrink: 0;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: #fff;
-    border: 3px solid rgba(255, 255, 255, 0.1);
-    margin-right: 4rem;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.vendor-brand:hover {
-    transform: scale(1.15);
-    border-color: var(--primary);
-}
-
-.vendor-brand img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-@keyframes marquee-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-25%); } /* Moves by exactly one set (out of 4) */
-}
-
-@media (max-width: 768px) {
-    .vendor-brand {
-        width: 85px;
-        height: 85px;
-        margin-right: 3rem;
-    }
-    .vendor-marquee {
-        gap: 1.5rem;
-    }
-}
-
-/* --- Bespoke Excellence Section Refinements --- */
-#pricing .card {
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-#pricing .card:hover {
-    transform: translateY(-10px);
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(225, 71, 72, 0.3);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-#pricing .card svg {
-    transition: transform 0.4s ease;
-}
-
-#pricing .card:hover svg {
-    transform: scale(1.1) rotate(-5deg);
-}
-
-#pricing .btn-gradient {
-    transition: all 0.4s ease;
-    box-shadow: 0 10px 30px rgba(225, 71, 72, 0.2);
-}
-
-#pricing .btn-gradient:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 15px 40px rgba(225, 71, 72, 0.4);
-}
-
-@media (max-width: 768px) {
-    #pricing .grid {
-        gap: 2rem;
-    }
-}
+/* Legacy sections removed - now handled by Tailwind and new utility classes */
 
 /* =============================================================================
    IMAGE GALLERY – MASONRY & LIGHTBOX

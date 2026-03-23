@@ -3,8 +3,81 @@
    Professional Event Planning Website Interactions
    ============================================================================= */
 
-// Wait for DOM to be ready before initializing animations
 document.addEventListener("DOMContentLoaded", function () {
+  // Navbar Scroll Effect
+  const navbar = document.getElementById('navbar');
+  const handleScroll = () => {
+    if (!navbar) return;
+    if (window.scrollY > 50) {
+      navbar.classList.add('bg-black/95', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3');
+      navbar.classList.remove('py-4');
+    } else {
+      navbar.classList.remove('bg-black/95', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3');
+      navbar.classList.add('py-4');
+    }
+  };
+  window.addEventListener('scroll', handleScroll);
+  handleScroll(); // Initial check
+
+  // Mobile Menu Logic
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuClose = document.getElementById('menu-close');
+  const mobileSideMenu = document.getElementById('mobile-side-menu');
+  const menuBackdrop = document.getElementById('menu-backdrop');
+  const menuContent = document.getElementById('menu-content');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+  const bar1 = document.getElementById('bar-1');
+  const bar2 = document.getElementById('bar-2');
+  const bar3 = document.getElementById('bar-3');
+
+  const openMenu = () => {
+    if (!mobileSideMenu) return;
+    mobileSideMenu.classList.remove('invisible');
+    menuToggle?.classList.add('is-active');
+    navbar?.classList.add('z-[110]');
+    navbar?.classList.remove('z-[60]');
+    setTimeout(() => {
+      menuBackdrop?.classList.add('opacity-100');
+      menuContent?.classList.remove('translate-x-full');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMenu = () => {
+    if (!mobileSideMenu) return;
+    menuBackdrop?.classList.remove('opacity-100');
+    menuContent?.classList.add('translate-x-full');
+    menuToggle?.classList.remove('is-active');
+    
+    setTimeout(() => {
+      mobileSideMenu.classList.add('invisible');
+      navbar?.classList.remove('z-[110]');
+      navbar?.classList.add('z-[60]');
+      document.body.style.overflow = '';
+    }, 500);
+  };
+
+  menuToggle?.addEventListener('click', () => {
+    if (mobileSideMenu?.classList.contains('invisible')) {
+      openMenu();
+    } else {
+      closeMenu();
+    }
+  });
+  menuClose?.addEventListener('click', closeMenu);
+  menuBackdrop?.addEventListener('click', closeMenu);
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // ESC Key Support
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileSideMenu && !mobileSideMenu.classList.contains('invisible')) {
+      closeMenu();
+    }
+  });
+
   // Initialize GSAP with ScrollTrigger
   if (typeof gsap !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
